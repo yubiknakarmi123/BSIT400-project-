@@ -30,9 +30,12 @@ def objective(trial, X_train, y_train, X_val, y_val, model):
     return rmse(y_val, trial_model.predict(X_val))
 
 
-def tune(X_train, y_train, X_val, y_val, model, save_path, n_trials=50):
-    study = optuna.create_study(direction="minimize", 
-                                sampler=optuna.samplers.TPESampler(seed=SEED))
+def tune(X_train, y_train, X_val, y_val, model, save_path, n_trials=50, study=None):
+    if study is None:
+        study = optuna.create_study(
+            direction="minimize",
+            sampler=optuna.samplers.TPESampler(seed=SEED),
+        )
     
     study.optimize(partial(objective, X_train=X_train, y_train=y_train, 
                            X_val=X_val, y_val=y_val, model=model), 
